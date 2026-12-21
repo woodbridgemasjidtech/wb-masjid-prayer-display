@@ -31,14 +31,30 @@ WHAT IT SHOWS
   - Today's adhan and iqamah for each prayer, and sunrise
   - A live clock, today's date and the Hijri date
   - The next prayer highlighted, with a countdown to its iqamah
-  - This week's Jumu'ah times and khateebs (on Friday, Jumu'ah replaces Dhuhr)
+  - This week's Jumu'ah times (on Friday, Jumu'ah replaces Dhuhr)
   - Suhoor and iftar in Ramadan
   - "Tomorrow 6:30 AM" under any iqamah that changes tomorrow
+
+AROUND EACH IQAMAH (Fajr, Dhuhr, Asr, Maghrib, Isha)
+  1. One minute before the iqamah, the whole screen becomes a large
+     countdown to the iqamah.
+  2. At the iqamah it shows "Salah in Progress" on a dark, calm screen:
+     10 minutes for Fajr and Isha, 8 minutes for Dhuhr, Asr and Maghrib.
+  3. Then it shows the adhkar after salah for 8 minutes, a few at a time:
+     Arabic, English meaning, how many times to say it, and the hadith
+     or Qur'an reference. Fajr and Maghrib get one extra page.
+  4. Then it goes back to the prayer times.
+  Jumu'ah is not included, because its time is the khutbah and the
+  khutbah length varies.
+  To see the whole sequence without waiting, add ?preview=isha (or fajr,
+  dhuhr, asr, maghrib) to the link. It starts one minute later.
 
 SETTINGS IN config.json
   "portalUrl"       The portal's address. Change it if the portal moves,
                     for example to https://portal.woodbridgemasjid.com
   "refreshMinutes"  How often to ask the portal for new times (5).
+  "salahMinutes"    How long "Salah in Progress" shows for each prayer.
+  "adhkarMinutes"   How long the adhkar after salah show (8).
   "screenMargin"    Shrinks everything by this percent on each side if the
                     TV cuts off the edges (4). Use 0 if the TV's picture
                     size is set to "Direct" or "Just scan". For one TV only,
