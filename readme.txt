@@ -20,8 +20,8 @@ FILES
 PUT IT ONLINE (its own Netlify site)
   1. In Netlify: Add new site > Import an existing project > GitHub >
      wb-masjid-prayer-display.
-  2. Leave the base directory and build command empty. Publish directory
-     is the top folder.
+  2. Leave the base directory, build command and publish directory empty.
+     netlify.toml in this repository sets them.
   3. Deploy. Rename the link under Site configuration > Change site name,
      for example wb-masjid-prayer-times.
   4. Open that link on the prayer times TV.

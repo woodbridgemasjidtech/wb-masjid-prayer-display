@@ -1,2 +1,5 @@
 # Local Netlify folder
 .netlify
+
+# Created by the build (see netlify.toml)
+public
