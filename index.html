@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Woodbridge Masjid Prayer Times</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<style>
+  :root {
+    --teal-night: #062b29;
+    --teal-deep: #0f4f4c;
+    --teal: #135e5b;
+    --gold: #b27e36;
+    --gold-light: #e9cf96;
+    --cream: #fbf7ec;
+    --paper: #fffdf7;
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --caps: "Cinzel", Georgia, "Times New Roman", serif;
+    --arabic: "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Arabic Typesetting", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: var(--cream); overflow: hidden; cursor: none; }
+
+  /* Everything is laid out on a fixed 1920x1080 stage that is scaled to fit any screen. */
+  #stage {
+    position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    -webkit-transform-origin: center center; transform-origin: center center;
+    overflow: hidden; color: var(--teal-deep); font-family: var(--serif);
+    background-color: var(--cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23b27e36' stroke-opacity='.10' stroke-width='1.4'%3E%3Crect x='35' y='35' width='90' height='90'/%3E%3Crect x='35' y='35' width='90' height='90' transform='rotate(45 80 80)'/%3E%3Ccircle cx='80' cy='80' r='18'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .head { position: absolute; left: 90px; right: 90px; top: 50px; height: 250px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { width: 520px; display: flex; align-items: center; gap: 26px; }
+  .brand img { height: 230px; width: auto; display: block; }
+  .brand .ar { font-family: var(--arabic); font-size: 44px; line-height: 1.3; color: var(--teal); }
+  .date { flex: 1; text-align: center; }
+  .date .greg { font-size: 52px; font-weight: 600; line-height: 1.15; }
+  .date .hijri { font-family: var(--arabic); font-size: 46px; line-height: 1.5; color: var(--gold); }
+  .clock { width: 520px; text-align: right; font-weight: 600; font-size: 150px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  .clock .sec { font-size: 66px; color: var(--gold); }
+  .clock small { font-family: var(--caps); font-size: 42px; letter-spacing: 3px; margin-left: 12px; color: var(--gold); }
+
+  .rule { position: absolute; left: 90px; right: 90px; top: 320px; height: 3px; background: var(--gold); opacity: .6; }
+
+  .grid { position: absolute; left: 90px; right: 90px; top: 352px; height: 520px; display: flex; gap: 22px; }
+  .col {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 2px solid rgba(178,126,54,.45); border-radius: 18px; background: var(--paper);
+  }
+  .col.sun { flex: .78; color: var(--teal); }
+  .col.next { background: var(--teal-deep); border-color: var(--teal-deep); color: var(--cream); }
+  .col .nm { font-family: var(--caps); font-weight: 700; font-size: 50px; letter-spacing: 3px; }
+  .col .nm-ar { font-family: var(--arabic); font-size: 44px; line-height: 1.25; color: var(--gold); }
+  .col.next .nm-ar { color: var(--gold-light); }
+  .col .lbl { font-family: var(--caps); font-weight: 600; font-size: 22px; letter-spacing: 4px; margin-top: 28px; opacity: .75; }
+  .col .t { font-weight: 600; font-size: 70px; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+  .col .t.iq { font-size: 98px; }
+  .col .t small { font-family: var(--caps); font-size: 26px; letter-spacing: 2px; margin-left: 6px; }
+  .col .chg { margin-top: 14px; font-size: 30px; font-style: italic; font-weight: 600; color: var(--gold); min-height: 36px; }
+  .col.next .chg { color: var(--gold-light); }
+
+  .foot {
+    position: absolute; left: 90px; right: 90px; top: 900px; height: 120px;
+    display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    border-radius: 18px; background: var(--teal-deep); color: var(--cream); padding: 0 48px;
+  }
+  .upnext { font-size: 56px; font-weight: 600; white-space: nowrap; }
+  .upnext b { color: var(--gold-light); font-variant-numeric: lining-nums tabular-nums; }
+  .extra { font-size: 36px; text-align: right; line-height: 1.3; }
+  .extra span { color: var(--gold-light); font-weight: 600; }
+  .status {
+    position: absolute; left: 90px; right: 90px; bottom: 16px; text-align: center;
+    font-family: var(--caps); font-size: 20px; letter-spacing: 3px; color: var(--gold);
+  }
+
+  .message { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; font-size: 52px; }
+  .message img { height: 360px; }
+  #info {
+    position: fixed; left: 20px; bottom: 20px; z-index: 10; padding: 14px 20px; border-radius: 8px;
+    background: rgba(0,0,0,.8); color: #fff; font: 22px/1.5 Arial, sans-serif; white-space: pre;
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<script>
+(function () {
+  var PAGE_VERSION = '2026-12-21';     // Shown with ?info=1 so you can confirm the TV has the latest page.
+  var TZ = 'America/Chicago';          // The masjid's time zone. Times follow this, not the device clock's zone.
+  var CONFIG_URL = 'config.json';
+  var STORE = 'wbPrayerWeek';
+  var CHECK_PAGE_MS = 5 * 60 * 1000;   // Check for a new version of this page and config.json every 5 minutes.
+  var FULL_RELOAD_MS = 6 * 60 * 60 * 1000;
+  var PRAYERS = { fajr: ['Fajr', 'الفجر'], dhuhr: ['Dhuhr', 'الظهر'], asr: ['Asr', 'العصر'],
+                  maghrib: ['Maghrib', 'المغرب'], isha: ['Isha', 'العشاء'] };
+
+  var stage = document.getElementById('stage');
+  var cfg = null, cfgText = null, week = null, fetchedAt = 0, failed = false, refreshTimer = null, drawnKey = null;
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (saved && saved.week && saved.week.days) { week = saved.week; fetchedAt = saved.at || 0; }
+  } catch (e) {}
+
+  /* ---------- Fit the 1920x1080 stage to the screen (with an overscan margin) ---------- */
+  var urlMargin = (function () { var m = /[?&]margin=([0-9.]+)/.exec(location.search); return m ? parseFloat(m[1]) : null; })();
+  var lastFit = '';
+  function marginPercent() {
+    var m = urlMargin != null ? urlMargin : (cfg && cfg.screenMargin != null ? Number(cfg.screenMargin) : 0);
+    return Math.min(m >= 0 ? m : 0, 20);
+  }
+  function fit() {
+    var de = document.documentElement;
+    var w = window.innerWidth || de.clientWidth || screen.width, h = window.innerHeight || de.clientHeight || screen.height;
+    if (!w || !h) return;
+    var s = Math.min(w / 1920, h / 1080) * (1 - (2 * marginPercent()) / 100);
+    var t = 'translate(-50%, -50%) scale(' + s.toFixed(5) + ')';
+    if (t === lastFit) return;
+    lastFit = t; stage.style.webkitTransform = t; stage.style.transform = t;
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  setInterval(fit, 2000);
+  fit();
+
+  /* ---------- Dates and times in the masjid's time zone ---------- */
+  function todayStr() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  }
+  function dayNum(str) { var p = str.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000; }
+  function addDay(str, n) { return new Date((dayNum(str) + n) * 86400000).toISOString().slice(0, 10); }
+  function longDate(str) {
+    var p = str.split('-').map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2])).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  var timeFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true });
+  function timeParts(iso) {
+    var s = timeFmt.format(new Date(iso)).replace(/\u202f/g, ' '), m = /^(\d+:\d+)\s*([AP]M)$/i.exec(s);
+    return m ? [m[1], m[2].toUpperCase()] : [s, ''];
+  }
+  function timeHtml(iso) { var p = timeParts(iso); return p[0] + '<small>' + p[1] + '</small>'; }
+  function timeText(iso) { return timeParts(iso).join(' '); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function span(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+    return (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60);
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+
+  /* ---------- Prayer times from the masjid portal ---------- */
+  // The portal publishes its approved times at {portalUrl}/api/public/prayer-times/week (public, read-only).
+  // When times are changed and approved in the portal, this screen picks them up at its next check.
+  // The last good week is kept on the TV so a portal or internet outage does not blank the screen.
+  function portalBase() { return String((cfg && cfg.portalUrl) || '').replace(/\/+$/, ''); }
+  function loadTimes() {
+    if (!portalBase()) return;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var guard = setTimeout(function () { if (ctl) ctl.abort(); }, 45000); // The portal can be slow to wake up.
+    fetch(portalBase() + '/api/public/prayer-times/week?t=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (w) {
+        clearTimeout(guard);
+        if (!w || !w.days || !w.days.length) throw new Error('No days in reply');
+        week = w; fetchedAt = Date.now(); failed = false; drawnKey = null;
+        try { localStorage.setItem(STORE, JSON.stringify({ at: fetchedAt, week: w })); } catch (e) {}
+        tick();
+      })
+      .catch(function (err) { clearTimeout(guard); failed = true; console.error('Could not load prayer times', err); tick(); });
+  }
+  function startRefresh() {
+    clearInterval(refreshTimer);
+    var mins = Number(cfg.refreshMinutes) > 0 ? Number(cfg.refreshMinutes) : 5;
+    loadTimes();
+    refreshTimer = setInterval(loadTimes, mins * 60000);
+  }
+
+  function dayFor(date) {
+    if (!week) return null;
+    for (var i = 0; i < week.days.length; i++) if (week.days[i].date === date) return week.days[i];
+    return null;
+  }
+  // Each prayer of a day as { key, name, iqamah ms, src }. On Friday, Dhuhr becomes Jumu'ah.
+  function dayRows(day) {
+    return day.prayers.filter(function (p) { return PRAYERS[p.prayer]; }).map(function (p) {
+      var jum = p.prayer === 'dhuhr' && day.jumuah && day.jumuah.length;
+      return { key: p.prayer, jumuah: !!jum, name: jum ? ['Jumu\u2019ah', 'الجمعة'] : PRAYERS[p.prayer],
+               iqamah: +new Date(jum ? day.jumuah[0].time : p.iqamah), src: p };
+    });
+  }
+  // The next iqamah from now, looking into tomorrow after Isha.
+  function nextPrayer(now) {
+    var today = todayStr();
+    for (var n = 0; n < 2; n++) {
+      var day = dayFor(addDay(today, n));
+      if (!day) return null;
+      var rows = dayRows(day);
+      for (var i = 0; i < rows.length; i++) if (rows[i].iqamah > now) return { row: rows[i], today: n === 0 };
+    }
+    return null;
+  }
+
+  function logoHtml() { return '<img src="logo.png" alt="Woodbridge Masjid">'; }
+
+  function draw() {
+    var today = todayStr(), day = dayFor(today);
+    if (!day) {
+      // Never show old times as today's. Wait for the portal instead.
+      stage.innerHTML = '<div class="message">' + logoHtml() + '<div>Loading today\u2019s prayer times\u2026</div></div>';
+      return;
+    }
+    var nx = nextPrayer(Date.now()), nextKey = nx && nx.today ? nx.row.key : null, tomorrow = dayFor(addDay(today, 1)), tmr = {};
+    if (tomorrow) dayRows(tomorrow).forEach(function (r) { tmr[r.key] = r; });
+
+    var cols = '';
+    dayRows(day).forEach(function (r, i) {
+      if (i === 1) {
+        cols += '<div class="col sun"><div class="nm">Sunrise</div><div class="nm-ar" lang="ar" dir="rtl">الشروق</div>' +
+          '<div class="lbl">&nbsp;</div><div class="t">' + timeHtml(day.sunrise) + '</div><div class="chg"></div></div>';
+      }
+      var t = tmr[r.key], change = '';
+      // Tell people a day ahead when an iqamah time changes. Jumu'ah follows its own sessions, so skip it.
+      if (t && !r.jumuah && !t.jumuah && timeText(t.src.iqamah) !== timeText(r.src.iqamah)) change = 'Tomorrow ' + timeText(t.src.iqamah);
+      cols += '<div class="col' + (r.key === nextKey ? ' next' : '') + '">' +
+        '<div class="nm">' + r.name[0] + '</div><div class="nm-ar" lang="ar" dir="rtl">' + r.name[1] + '</div>' +
+        '<div class="lbl">Adhan</div><div class="t">' + timeHtml(r.src.adhan) + '</div>' +
+        '<div class="lbl">' + (r.jumuah ? 'Khutbah' : 'Iqamah') + '</div><div class="t iq">' + timeHtml(r.jumuah ? day.jumuah[0].time : r.src.iqamah) + '</div>' +
+        '<div class="chg">' + esc(change) + '</div></div>';
+    });
+
+    // Right side of the footer: Ramadan times, or this week's Jumu'ah sessions.
+    var extra = '';
+    if (day.ramadan && day.suhoorEnd && day.iftar) {
+      extra = 'Suhoor ends <span>' + timeText(day.suhoorEnd) + '</span> &nbsp; Iftar <span>' + timeText(day.iftar) + '</span>';
+    } else {
+      for (var k = 0; k < 7; k++) {
+        var d = dayFor(addDay(today, k));
+        if (d && d.jumuah && d.jumuah.length) {
+          extra = (k === 0 ? 'Jumu\u2019ah today' : 'Friday Jumu\u2019ah') + ' ' + d.jumuah.map(function (j) {
+            return '<span>' + timeText(j.time) + '</span>' + (j.khateeb ? ' ' + esc(j.khateeb) : '');
+          }).join(' &nbsp;·&nbsp; ');
+          break;
+        }
+      }
+    }
+
+    stage.innerHTML =
+      '<div class="head">' +
+        '<div class="brand">' + logoHtml() + '<div class="ar" lang="ar" dir="rtl">مسجد وودبريدج</div></div>' +
+        '<div class="date"><div class="greg">' + longDate(today) + '</div><div class="hijri" lang="ar" dir="rtl">' + esc(day.hijri) + '</div></div>' +
+        '<div class="clock"></div>' +
+      '</div><div class="rule"></div>' +
+      '<div class="grid">' + cols + '</div>' +
+      '<div class="foot"><div class="upnext"></div><div class="extra">' + extra + '</div></div>' +
+      '<div class="status"></div>';
+  }
+
+  // Redraw when the day, the next prayer, or the times change; otherwise just tick the clock and countdown.
+  function key() {
+    var nx = nextPrayer(Date.now());
+    return todayStr() + '|' + (nx ? nx.row.key + nx.today : '') + '|' + fetchedAt + '|' + !!dayFor(todayStr());
+  }
+  function tick() {
+    if (!cfg) return;
+    var k = key();
+    if (k !== drawnKey) { draw(); drawnKey = k; }
+    var clock = stage.querySelector('.clock');
+    if (!clock) return;
+    var now = Date.now(), p = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true })
+      .format(new Date(now)).replace(/\u202f/g, ' ').split(/[: ]/);
+    clock.innerHTML = p[0] + ':' + p[1] + '<span class="sec">:' + p[2] + '</span><small>' + p[3] + '</small>';
+    var nx = nextPrayer(now);
+    stage.querySelector('.upnext').innerHTML = nx ? (nx.row.jumuah ? 'Khutbah' : nx.row.name[0] + ' iqamah') + ' in <b>' + span(nx.row.iqamah - now) + '</b>' : '';
+    var day = dayFor(todayStr()), msg = '';
+    if (day && day.sample) msg = 'Sample times from the portal demo, not yet approved';
+    else if (failed && now - fetchedAt > 60 * 60000) msg = 'Showing saved times, the portal could not be reached';
+    stage.querySelector('.status').textContent = msg;
+  }
+  setInterval(tick, 500);
+
+  /* ---------- Load / reload config.json ---------- */
+  function loadConfig(first) {
+    return fetch(CONFIG_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (text) {
+        if (text === cfgText) return;
+        cfg = JSON.parse(text); cfgText = text; drawnKey = null;
+        fit(); startRefresh(); tick();
+      })
+      .catch(function (err) {
+        console.error('Could not load config.json', err);
+        if (first && !cfg) setTimeout(function () { loadConfig(true); }, 30000);
+      });
+  }
+  loadConfig(true);
+  setInterval(function () { loadConfig(false); }, CHECK_PAGE_MS);
+
+  /* ---------- Keep the TV on the newest version of this page ---------- */
+  function freshReload() {
+    var q = location.search.replace(/[?&]_r=\d+/g, '').replace(/^&/, '?');
+    q += (q ? '&' : '?') + '_r=' + Date.now();
+    location.replace(location.pathname + q);
+  }
+  var pageText = null;
+  function checkPage() {
+    fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (text) {
+        if (text.indexOf('id="stage"') < 0) return;
+        if (pageText === null) pageText = text;
+        else if (text !== pageText) freshReload();
+      })
+      .catch(function () {});
+  }
+  checkPage();
+  setInterval(checkPage, CHECK_PAGE_MS);
+  setTimeout(freshReload, FULL_RELOAD_MS);
+
+  /* ---------- Troubleshooting: add ?info=1 to the address ---------- */
+  if (/[?&]info=1/.test(location.search)) {
+    var info = document.createElement('div');
+    info.id = 'info';
+    document.body.appendChild(info);
+    setInterval(function () {
+      var w = window.innerWidth || document.documentElement.clientWidth, h = window.innerHeight || document.documentElement.clientHeight;
+      info.textContent = 'Page version: ' + PAGE_VERSION +
+        '\nScreen the TV reports: ' + w + ' x ' + h + ' (shape ' + (w / h).toFixed(2) + ', a normal TV is 1.78)' +
+        '\nScreen margin: ' + marginPercent() + '% on each side' +
+        '\nPortal: ' + (portalBase() || 'not set') +
+        '\nPrayer times: ' + (!fetchedAt ? 'not loaded yet' : 'portal revision ' + week.revision + ', loaded ' +
+          new Date(fetchedAt).toLocaleString('en-US', { timeZone: TZ }) + (failed ? ' (last check failed)' : ''));
+    }, 1000);
+  }
+})();
+</script>
+</body>
+</html>
