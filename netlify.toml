@@ -1,0 +1,8 @@
+# This is a plain static page (index.html, config.json, logo.png, _headers).
+# There is nothing to build: publish the top folder as-is.
+[build]
+  publish = "."
+  command = "echo 'Static site: no build step'"
+
+[dev]
+  framework = "#static"

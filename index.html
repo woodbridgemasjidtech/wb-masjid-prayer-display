@@ -81,6 +81,56 @@
 
   .message { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; font-size: 52px; }
   .message img { height: 360px; }
+
+  /* ---------- Around each iqamah: countdown, Salah in progress, adhkar ---------- */
+  .corner-clock { position: absolute; right: 90px; top: 60px; font-weight: 600; font-size: 72px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  .corner-clock .sec { font-size: 36px; color: var(--gold); }
+  .corner-clock small { font-family: var(--caps); font-size: 26px; letter-spacing: 2px; margin-left: 8px; color: var(--gold); }
+  .corner-logo { position: absolute; left: 90px; top: 40px; height: 150px; }
+
+  .cd { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .cd .nm { font-family: var(--caps); font-weight: 700; font-size: 92px; letter-spacing: 6px; line-height: 1.1; }
+  .cd .nm-ar { font-family: var(--arabic); font-size: 72px; line-height: 1.3; color: var(--gold); }
+  .cd .lbl { font-family: var(--caps); font-weight: 600; font-size: 40px; letter-spacing: 8px; margin-top: 20px; color: var(--teal); }
+  .cd .num { font-weight: 700; font-size: 400px; line-height: .95; font-variant-numeric: lining-nums tabular-nums; color: var(--teal-deep); }
+  .cd .num.last { color: var(--gold); }
+  .cd .note { margin-top: 30px; font-size: 48px; font-style: italic; font-weight: 600; color: var(--teal); }
+
+  #stage.dark { background-color: var(--teal-night); color: var(--cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23e9cf96' stroke-opacity='.06' stroke-width='1.4'%3E%3Crect x='35' y='35' width='90' height='90'/%3E%3Crect x='35' y='35' width='90' height='90' transform='rotate(45 80 80)'/%3E%3Ccircle cx='80' cy='80' r='18'/%3E%3C/g%3E%3C/svg%3E"); }
+  .sip { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .sip .ar { font-family: var(--arabic); font-size: 120px; line-height: 1.4; color: var(--gold-light); }
+  .sip .big { font-family: var(--caps); font-weight: 700; font-size: 132px; letter-spacing: 8px; line-height: 1.1; }
+  .sip .line { width: 520px; height: 3px; background: var(--gold); opacity: .7; margin: 50px 0 40px; }
+  .sip .nm { font-family: var(--caps); font-weight: 600; font-size: 58px; letter-spacing: 5px; color: var(--gold-light); }
+  .sip .note { margin-top: 36px; font-size: 46px; font-style: italic; opacity: .8; }
+
+  .dk-head { position: absolute; left: 90px; right: 90px; top: 34px; height: 130px; display: flex; align-items: center; gap: 30px; }
+  .dk-head img { height: 130px; }
+  .dk-head .ttl { flex: 1; }
+  .dk-head .ttl .en { font-family: var(--caps); font-weight: 700; font-size: 58px; letter-spacing: 4px; line-height: 1.1; }
+  .dk-head .ttl .sub { font-size: 34px; font-style: italic; color: var(--gold); }
+  .dk-head .ar { font-family: var(--arabic); font-size: 64px; color: var(--gold); margin-right: 300px; }
+  .dk-head .corner-clock { top: 34px; right: 0; }
+  .dk-body { position: absolute; left: 90px; right: 90px; top: 190px; height: 790px; display: flex; flex-direction: column; justify-content: center; font-size: calc(var(--k, 1) * 10px); }
+  .dk-in { display: flex; flex-direction: column; gap: 22px; }
+  .dk-card { border: 2px solid rgba(178,126,54,.45); border-radius: 18px; background: var(--paper); padding: 2.2em 4.4em 2em; }
+  .dk-row { display: flex; gap: 22px; }
+  .dk-row .dk-card { flex: 1; text-align: center; padding: 2em 2em 1.8em; }
+  .dk-ar { font-family: var(--arabic); font-size: 6.2em; line-height: 1.65; color: var(--teal-deep); text-align: center; }
+  .dk-en { font-size: 3.5em; line-height: 1.3; font-style: italic; font-weight: 500; color: var(--teal); text-align: center; margin-top: .25em; }
+  .dk-cols .dk-ar { font-size: 4.2em; line-height: 1.75; }
+  .dk-cols .dk-en { font-size: 2.7em; }
+  .dk-cols .dk-name { font-family: var(--caps); font-weight: 600; font-size: 2.6em; letter-spacing: .12em; color: var(--gold); text-align: center; margin-bottom: .3em; }
+  .dk-row .dk-ar.huge { font-size: 9em; line-height: 1.5; }
+  .dk-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 1.4em; gap: 2em; }
+  .dk-row .dk-meta, .dk-cols .dk-meta { justify-content: center; }
+  .dk-count { font-family: var(--caps); font-weight: 700; font-size: 2.8em; letter-spacing: .1em; color: var(--cream); background: var(--teal-deep); border-radius: 999px; padding: .2em .9em; white-space: nowrap; }
+  .dk-ref { font-family: var(--caps); font-size: 2.2em; letter-spacing: .12em; color: var(--gold); text-align: right; }
+  .dk-foot { position: absolute; left: 90px; right: 90px; bottom: 30px; height: 60px; display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--caps); font-size: 26px; letter-spacing: 3px; color: var(--gold); }
+  .dk-dots span { display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-right: 14px; border: 2px solid var(--gold); vertical-align: middle; }
+  .dk-dots span.on { background: var(--gold); }
   #info {
     position: fixed; left: 20px; bottom: 20px; z-index: 10; padding: 14px 20px; border-radius: 8px;
     background: rgba(0,0,0,.8); color: #fff; font: 22px/1.5 Arial, sans-serif; white-space: pre;
@@ -92,7 +142,7 @@
 
 <script>
 (function () {
-  var PAGE_VERSION = '2026-12-21';     // Shown with ?info=1 so you can confirm the TV has the latest page.
+  var PAGE_VERSION = '2026-12-21b';     // Shown with ?info=1 so you can confirm the TV has the latest page.
   var TZ = 'America/Chicago';          // The masjid's time zone. Times follow this, not the device clock's zone.
   var CONFIG_URL = 'config.json';
   var STORE = 'wbPrayerWeek';
@@ -100,6 +150,56 @@
   var FULL_RELOAD_MS = 6 * 60 * 60 * 1000;
   var PRAYERS = { fajr: ['Fajr', 'الفجر'], dhuhr: ['Dhuhr', 'الظهر'], asr: ['Asr', 'العصر'],
                   maghrib: ['Maghrib', 'المغرب'], isha: ['Isha', 'العشاء'] };
+
+  // Around each iqamah the screen changes: a countdown for the last minute, "Salah in progress",
+  // then the adhkar after salah, then back to the prayer times. Minutes can be changed in config.json.
+  var COUNTDOWN_MS = 60 * 1000;
+  var SALAH_MINUTES = { fajr: 10, dhuhr: 8, asr: 8, maghrib: 8, isha: 10 };
+  var ADHKAR_MINUTES = 8;
+
+  // Adhkar after the obligatory salah. Each page is shown for an equal share of the adhkar time.
+  // "only" limits a page or item to some prayers. Arabic text should be reviewed by the imam before any edit.
+  var ADHKAR = [
+    { type: 'list', items: [
+      { ar: 'أَسْتَغْفِرُ اللّٰهَ', en: 'I seek the forgiveness of Allah.', count: '3 times', ref: 'Sahih Muslim 591' },
+      { ar: 'اللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',
+        en: 'O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of majesty and honour.', count: 'Once', ref: 'Sahih Muslim 591' },
+      { ar: 'اللّٰهُمَّ أَعِنِّي عَلَىٰ ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',
+        en: 'O Allah, help me to remember You, to thank You, and to worship You in the best way.', count: 'Once', ref: 'Sunan Abi Dawud 1522' }
+    ] },
+    { type: 'list', items: [
+      { ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، اللّٰهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ',
+        en: 'There is no god but Allah, alone, without any partner. His is the dominion and His is the praise, and He has power over all things. O Allah, none can withhold what You give, none can give what You withhold, and the wealth of the wealthy is of no avail against You.',
+        count: 'Once', ref: 'Sahih al-Bukhari 844 \u00b7 Sahih Muslim 593' }
+    ] },
+    { type: 'tasbeeh', ref: 'Sahih Muslim 597', tiles: [
+      { ar: 'سُبْحَانَ اللّٰهِ', en: 'Glory be to Allah', count: '33 times' },
+      { ar: 'الْحَمْدُ لِلّٰهِ', en: 'All praise is for Allah', count: '33 times' },
+      { ar: 'اللّٰهُ أَكْبَرُ', en: 'Allah is the Greatest', count: '33 times' }
+    ], item: { ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
+      en: 'To complete one hundred: There is no god but Allah, alone, without any partner. His is the dominion and His is the praise, and He has power over all things.', count: 'Once' } },
+    { type: 'list', items: [
+      { title: 'Ayat al-Kursi',
+        ar: 'اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+        en: 'Allah: there is no god but Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and on the earth. Who can intercede with Him except by His permission? He knows what is before them and what is behind them, and they encompass nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, and guarding them does not tire Him. He is the Most High, the Most Great.',
+        count: 'Once', ref: 'Qur\u2019an 2:255 \u00b7 an-Nasa\u2019i, as-Sunan al-Kubra 9928' }
+    ] },
+    { type: 'quls', ref: 'Sunan Abi Dawud 1523 \u00b7 Jami\u2019 at-Tirmidhi 2903', items: [
+      { title: 'Al-Ikhlas', ar: 'قُلْ هُوَ اللّٰهُ أَحَدٌ ۝١ اللّٰهُ الصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝٣ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ۝٤',
+        en: 'Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born, and there is none comparable to Him.' },
+      { title: 'Al-Falaq', ar: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝١ مِنْ شَرِّ مَا خَلَقَ ۝٢ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝٤ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥',
+        en: 'Say: I seek refuge in the Lord of daybreak, from the evil of what He created, from the evil of darkness when it settles, from the evil of those who blow on knots, and from the evil of an envier when he envies.' },
+      { title: 'An-Nas', ar: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝١ مَلِكِ النَّاسِ ۝٢ إِلٰهِ النَّاسِ ۝٣ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝٤ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝٥ مِنَ الْجِنَّةِ وَالنَّاسِ ۝٦',
+        en: 'Say: I seek refuge in the Lord of mankind, the King of mankind, the God of mankind, from the evil of the retreating whisperer, who whispers in the hearts of mankind, from among the jinn and mankind.' }
+    ] },
+    { type: 'list', only: ['fajr', 'maghrib'], items: [
+      { ar: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
+        en: 'There is no god but Allah, alone, without any partner. His is the dominion and His is the praise. He gives life and causes death, and He has power over all things.',
+        count: '10 times', ref: 'Jami\u2019 at-Tirmidhi 3474 (Fajr) \u00b7 3534 (Maghrib)' },
+      { only: ['fajr'], ar: 'اللّٰهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',
+        en: 'O Allah, I ask You for beneficial knowledge, good and lawful provision, and deeds that are accepted.', count: 'Once', ref: 'Sunan Ibn Majah 925' }
+    ] }
+  ];
 
   var stage = document.getElementById('stage');
   var cfg = null, cfgText = null, week = null, fetchedAt = 0, failed = false, refreshTimer = null, drawnKey = null;
@@ -207,9 +307,117 @@
     return null;
   }
 
+  /* ---------- Countdown, Salah in progress and adhkar around each iqamah ---------- */
+  function salahMs(key) {
+    var m = cfg && cfg.salahMinutes && Number(cfg.salahMinutes[key]);
+    return (m >= 0 ? m : SALAH_MINUTES[key]) * 60000;
+  }
+  function adhkarMs() {
+    var m = cfg && Number(cfg.adhkarMinutes);
+    return (m >= 0 ? m : ADHKAR_MINUTES) * 60000;
+  }
+  function adhkarPages(key) {
+    return ADHKAR.filter(function (p) { return !p.only || p.only.indexOf(key) >= 0; });
+  }
+  // ?preview=isha (or fajr, dhuhr, asr, maghrib) plays the whole sequence for that prayer, starting a minute from now.
+  var previewRow = (function () {
+    var m = /[?&]preview=(\w+)/.exec(location.search);
+    return m && PRAYERS[m[1]] ? { key: m[1], name: PRAYERS[m[1]], iqamah: Date.now() + COUNTDOWN_MS } : null;
+  })();
+  // What the screen should show now: null for the normal prayer times, or the countdown / salah / adhkar step.
+  // Jumu'ah is left out: its time is the khutbah, and how long the khutbah runs varies.
+  function phaseAt(now) {
+    var rows = [];
+    if (previewRow) rows = [previewRow];
+    else {
+      // Yesterday too, in case Isha's adhkar run past midnight.
+      [-1, 0].forEach(function (n) { var d = dayFor(addDay(todayStr(), n)); if (d) rows = rows.concat(dayRows(d)); });
+    }
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (r.jumuah) continue;
+      var iq = r.iqamah, salahEnd = iq + salahMs(r.key), end = salahEnd + adhkarMs();
+      if (now >= iq - COUNTDOWN_MS && now < iq) return { mode: 'countdown', row: r, end: iq };
+      if (now >= iq && now < salahEnd) return { mode: 'salah', row: r, end: salahEnd };
+      if (now >= salahEnd && now < end) {
+        var pages = adhkarPages(r.key), page = Math.min(pages.length - 1, Math.floor((now - salahEnd) / ((end - salahEnd) / pages.length)));
+        return { mode: 'adhkar', row: r, end: end, page: page, pages: pages };
+      }
+    }
+    return null;
+  }
+
+  function clockHtml(now) {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true })
+      .format(new Date(now)).replace(/\u202f/g, ' ').split(/[: ]/);
+    return p[0] + ':' + p[1] + '<span class="sec">:' + p[2] + '</span><small>' + p[3] + '</small>';
+  }
+  function arHtml(s, cls) { return '<div class="dk-ar' + (cls ? ' ' + cls : '') + '" lang="ar" dir="rtl">' + esc(s) + '</div>'; }
+  function metaHtml(count, ref) {
+    return '<div class="dk-meta">' + (count ? '<div class="dk-count">' + esc(count) + '</div>' : '') +
+      (ref ? '<div class="dk-ref">' + esc(ref) + '</div>' : '') + '</div>';
+  }
+  function cardHtml(it) {
+    return '<div class="dk-card">' + (it.title ? '<div class="dk-cols"><div class="dk-name">' + esc(it.title) + '</div></div>' : '') +
+      arHtml(it.ar) + '<div class="dk-en">' + esc(it.en) + '</div>' + metaHtml(it.count, it.ref) + '</div>';
+  }
+  function adhkarPageHtml(pg, key) {
+    if (pg.type === 'tasbeeh') {
+      return '<div class="dk-row">' + pg.tiles.map(function (t) {
+        return '<div class="dk-card">' + arHtml(t.ar, 'huge') + '<div class="dk-en">' + esc(t.en) + '</div>' + metaHtml(t.count) + '</div>';
+      }).join('') + '</div>' + cardHtml({ ar: pg.item.ar, en: pg.item.en, count: pg.item.count, ref: pg.ref });
+    }
+    if (pg.type === 'quls') {
+      var three = key === 'fajr' || key === 'maghrib';
+      return '<div class="dk-row dk-cols">' + pg.items.map(function (q) {
+        return '<div class="dk-card"><div class="dk-name">' + esc(q.title) + '</div>' + arHtml(q.ar) + '<div class="dk-en">' + esc(q.en) + '</div></div>';
+      }).join('') + '</div>' +
+        '<div class="dk-meta" style="justify-content:center;gap:1.5em;margin-top:0"><div class="dk-count">' + (three ? '3 times each' : 'Once each') + '</div>' +
+        '<div class="dk-ref">' + esc(pg.ref + (three ? ' \u00b7 Sunan Abi Dawud 5082' : '')) + '</div></div>';
+    }
+    return pg.items.filter(function (it) { return !it.only || it.only.indexOf(key) >= 0; }).map(cardHtml).join('');
+  }
+
+  function drawPhase(ph) {
+    var r = ph.row;
+    stage.className = ph.mode === 'salah' ? 'dark' : '';
+    if (ph.mode === 'countdown') {
+      stage.innerHTML = '<img class="corner-logo" src="logo.png" alt="Woodbridge Masjid"><div class="corner-clock"></div>' +
+        '<div class="cd"><div class="nm">' + r.name[0] + '</div><div class="nm-ar" lang="ar" dir="rtl">' + r.name[1] + '</div>' +
+        '<div class="lbl">Iqamah in</div><div class="num"></div>' +
+        '<div class="note">Please straighten the rows and silence your phones</div></div>';
+    } else if (ph.mode === 'salah') {
+      stage.innerHTML = '<div class="sip"><div class="ar" lang="ar" dir="rtl">الصلاة قائمة</div><div class="big">Salah in Progress</div>' +
+        '<div class="line"></div><div class="nm">' + r.name[0] + ' &nbsp;·&nbsp; <span lang="ar" dir="rtl" style="font-family:var(--arabic)">' + r.name[1] + '</span></div>' +
+        '<div class="note">Please keep your phone silent</div></div>';
+    } else {
+      var dots = '';
+      for (var i = 0; i < ph.pages.length; i++) dots += '<span' + (i === ph.page ? ' class="on"' : '') + '></span>';
+      stage.innerHTML =
+        '<div class="dk-head"><img src="logo.png" alt="Woodbridge Masjid"><div class="ttl"><div class="en">Adhkar after Salah</div>' +
+        '<div class="sub">Remembrance of Allah after ' + r.name[0] + '</div></div><div class="ar" lang="ar" dir="rtl">أذكار بعد الصلاة</div>' +
+        '<div class="corner-clock"></div></div>' +
+        '<div class="dk-body"><div class="dk-in">' + adhkarPageHtml(ph.pages[ph.page], r.key) + '</div></div>' +
+        '<div class="dk-foot"><div class="dk-dots">' + dots + '</div><div class="dk-back"></div></div>';
+      fitAdhkar();
+    }
+  }
+  // Shrink the adhkar text step by step until the page fits on screen.
+  function fitAdhkar() {
+    var body = stage.querySelector('.dk-body'), inner = stage.querySelector('.dk-in');
+    if (!body || !inner) return;
+    for (var k = 1.6; k >= 0.6; k -= 0.05) {
+      body.style.setProperty('--k', k.toFixed(2));
+      if (inner.offsetHeight <= body.clientHeight) break;
+    }
+  }
+  // Redraw once the web fonts arrive, so the adhkar are sized with the real fonts.
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { drawnKey = null; });
+
   function logoHtml() { return '<img src="logo.png" alt="Woodbridge Masjid">'; }
 
   function draw() {
+    stage.className = '';
     var today = todayStr(), day = dayFor(today);
     if (!day) {
       // Never show old times as today's. Wait for the portal instead.
@@ -244,7 +452,7 @@
         var d = dayFor(addDay(today, k));
         if (d && d.jumuah && d.jumuah.length) {
           extra = (k === 0 ? 'Jumu\u2019ah today' : 'Friday Jumu\u2019ah') + ' ' + d.jumuah.map(function (j) {
-            return '<span>' + timeText(j.time) + '</span>' + (j.khateeb ? ' ' + esc(j.khateeb) : '');
+            return '<span>' + timeText(j.time) + '</span>';
           }).join(' &nbsp;·&nbsp; ');
           break;
         }
@@ -263,21 +471,33 @@
   }
 
   // Redraw when the day, the next prayer, or the times change; otherwise just tick the clock and countdown.
-  function key() {
-    var nx = nextPrayer(Date.now());
+  function key(now, ph) {
+    if (ph) return 'phase|' + ph.mode + '|' + ph.row.key + '|' + ph.row.iqamah + '|' + (ph.page || 0);
+    var nx = nextPrayer(now);
     return todayStr() + '|' + (nx ? nx.row.key + nx.today : '') + '|' + fetchedAt + '|' + !!dayFor(todayStr());
   }
   function tick() {
     if (!cfg) return;
-    var k = key();
-    if (k !== drawnKey) { draw(); drawnKey = k; }
-    var clock = stage.querySelector('.clock');
-    if (!clock) return;
-    var now = Date.now(), p = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true })
-      .format(new Date(now)).replace(/\u202f/g, ' ').split(/[: ]/);
-    clock.innerHTML = p[0] + ':' + p[1] + '<span class="sec">:' + p[2] + '</span><small>' + p[3] + '</small>';
+    var now = Date.now(), ph = phaseAt(now), k = key(now, ph);
+    if (k !== drawnKey) { if (ph) drawPhase(ph); else draw(); drawnKey = k; }
+    var clock = stage.querySelector('.clock, .corner-clock');
+    if (clock) clock.innerHTML = clockHtml(now);
+    if (ph) {
+      var num = stage.querySelector('.cd .num'), back = stage.querySelector('.dk-back');
+      if (num) {
+        var secs = Math.max(1, Math.ceil((ph.end - now) / 1000));
+        num.textContent = span(secs * 1000);
+        num.className = 'num' + (secs <= 10 ? ' last' : '');
+      }
+      if (back) back.textContent = 'Prayer times in ' + span(ph.end - now);
+      var body = stage.querySelector('.dk-body'), inner = stage.querySelector('.dk-in');
+      if (body && inner && inner.offsetHeight > body.clientHeight) fitAdhkar();
+      return;
+    }
+    var up = stage.querySelector('.upnext');
+    if (!up) return;
     var nx = nextPrayer(now);
-    stage.querySelector('.upnext').innerHTML = nx ? (nx.row.jumuah ? 'Khutbah' : nx.row.name[0] + ' iqamah') + ' in <b>' + span(nx.row.iqamah - now) + '</b>' : '';
+    up.innerHTML = nx ? (nx.row.jumuah ? 'Khutbah' : nx.row.name[0] + ' iqamah') + ' in <b>' + span(nx.row.iqamah - now) + '</b>' : '';
     var day = dayFor(todayStr()), msg = '';
     if (day && day.sample) msg = 'Sample times from the portal demo, not yet approved';
     else if (failed && now - fetchedAt > 60 * 60000) msg = 'Showing saved times, the portal could not be reached';
