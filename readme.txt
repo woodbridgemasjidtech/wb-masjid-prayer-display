@@ -66,9 +66,9 @@ IF THE PORTAL CANNOT BE REACHED
   "Loading today's prayer times" until the portal answers.
 
 SAMPLE TIMES
-  While the portal is still the demo, a line at the bottom says "Sample
-  times from the portal demo, not yet approved". It goes away by itself
-  once the portal goes live.
+  While the portal is still the demo it sends sample times. The TV shows
+  them like any other times, with no notice on the screen, so check them
+  in the portal.
 
 TROUBLESHOOTING
   Add ?info=1 to the link to see the page version, screen size, margin,
