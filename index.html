@@ -36,32 +36,66 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23b27e36' stroke-opacity='.10' stroke-width='1.4'%3E%3Crect x='35' y='35' width='90' height='90'/%3E%3Crect x='35' y='35' width='90' height='90' transform='rotate(45 80 80)'/%3E%3Ccircle cx='80' cy='80' r='18'/%3E%3C/g%3E%3C/svg%3E");
   }
 
+  /* ---------- The live sky behind the prayer times ---------- */
+  /* Same 1920x1080 coordinates as the stage, but it runs past the edges to fill the screen margin. */
+  #scene { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; display: none;
+    -webkit-transform-origin: center center; transform-origin: center center; }
+  #scene.on { display: block; }
+  #scene > * { position: absolute; }
+  #scene .sky { left: -1200px; right: -1200px; top: -1200px; height: 1530px; }
+  #scene .glow { width: 2400px; height: 1100px; margin: -550px 0 0 -1200px; }
+  #scene .stars, #scene .land { left: -1200px; top: -1200px; width: 4320px; height: 3480px; }
+  #scene .orb { width: 80px; height: 80px; margin: -40px 0 0 -40px; }
+  #scene .sunball { border-radius: 50%; }
+  #stage.live { background: none; color: var(--ink); }
+  #stage.live .brand img { height: 244px; padding: 18px; border-radius: 18px; background: var(--paper); }
+  #stage.live .brand { gap: 22px; }
+  #stage.live .brand .ar { font-size: 38px; color: var(--ink); }
+  #stage.live .date { position: relative; top: 16px; }
+  #stage.live .date .greg { font-size: 44px; }
+  #stage.live .head { text-shadow: var(--halo); }
+  #stage.live .date .hijri, #stage.live .clock .sec, #stage.live .clock small { color: var(--accent); }
+  #stage.live .grid { color: var(--teal-deep); }
+  #stage.live .col { border-color: transparent; }
+  #stage.live .col.next { border: 5px solid var(--gold-light); }
+  #stage.live .foot { background: var(--teal-night); border: 2px solid rgba(233,207,150,.3); }
+  #stage.live .status { color: var(--gold-light); }
+
   .head { position: absolute; left: 90px; right: 90px; top: 50px; height: 250px; display: flex; align-items: center; justify-content: space-between; }
   .brand { width: 520px; display: flex; align-items: center; gap: 26px; }
   .brand img { height: 230px; width: auto; display: block; }
   .brand .ar { font-family: var(--arabic); font-size: 44px; line-height: 1.3; color: var(--teal); }
   .date { flex: 1; text-align: center; }
   .date .greg { font-size: 52px; font-weight: 600; line-height: 1.15; }
-  .date .hijri { font-family: var(--arabic); font-size: 46px; line-height: 1.5; color: var(--gold); }
+  .date .hijri { font-size: 44px; font-weight: 600; line-height: 1.4; color: var(--gold); }
   .clock { width: 520px; text-align: right; font-weight: 600; font-size: 150px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
   .clock .sec { font-size: 66px; color: var(--gold); }
   .clock small { font-family: var(--caps); font-size: 42px; letter-spacing: 3px; margin-left: 12px; color: var(--gold); }
 
-  .rule { position: absolute; left: 90px; right: 90px; top: 320px; height: 3px; background: var(--gold); opacity: .6; }
+  /* Sunrise and sunset sit on the ground, under the points where the sun rises and sets. */
+  .sun { position: absolute; left: 0; right: 0; top: 312px; height: 60px; white-space: nowrap; }
+  #stage.live .sun { color: var(--cream); }
+  .sun div { position: absolute; top: 0; width: 640px; height: 60px; display: flex; align-items: center; justify-content: center; }
+  .sun div:first-child { left: 270px; }
+  .sun div:last-child { right: 270px; }
+  .sun .nm { font-family: var(--caps); font-weight: 700; font-size: 34px; letter-spacing: 3px; }
+  .sun .nm-ar { font-family: var(--arabic); font-size: 36px; margin: 0 14px; color: var(--gold); }
+  #stage.live .sun .nm-ar { color: var(--gold-light); }
+  .sun .t { font-weight: 700; font-size: 54px; line-height: 1; }
+  .sun .t small { font-family: var(--caps); font-size: 24px; letter-spacing: 2px; margin-left: 6px; }
 
-  .grid { position: absolute; left: 90px; right: 90px; top: 352px; height: 520px; display: flex; gap: 22px; }
+  .grid { position: absolute; left: 90px; right: 90px; top: 380px; height: 498px; display: flex; gap: 22px; }
   .col {
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
     border: 2px solid rgba(178,126,54,.45); border-radius: 18px; background: var(--paper);
   }
-  .col.sun { flex: .78; color: var(--teal); }
   .col.next { background: var(--teal-deep); border-color: var(--teal-deep); color: var(--cream); }
   .col .nm { font-family: var(--caps); font-weight: 700; font-size: 50px; letter-spacing: 3px; }
   .col .nm-ar { font-family: var(--arabic); font-size: 44px; line-height: 1.25; color: var(--gold); }
   .col.next .nm-ar { color: var(--gold-light); }
   .col .lbl { font-family: var(--caps); font-weight: 600; font-size: 22px; letter-spacing: 4px; margin-top: 28px; opacity: .75; }
   .col .t { font-weight: 600; font-size: 70px; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
-  .col .t.iq { font-size: 98px; }
+  .col .t.iq { font-size: 108px; }
   .col .t small { font-family: var(--caps); font-size: 26px; letter-spacing: 2px; margin-left: 6px; }
   .col .chg { margin-top: 14px; font-size: 30px; font-style: italic; font-weight: 600; color: var(--gold); min-height: 36px; }
   .col.next .chg { color: var(--gold-light); }
@@ -75,6 +109,20 @@
   .upnext b { color: var(--gold-light); font-variant-numeric: lining-nums tabular-nums; }
   .extra { font-size: 36px; text-align: right; line-height: 1.3; }
   .extra span { color: var(--gold-light); font-weight: 600; }
+  /* ---------- Sunrise banner: Shurooq, then Ishraq. It covers everything below the header. ---------- */
+  .rise { position: absolute; left: 90px; right: 90px; top: 326px; height: 694px; border-radius: 24px; border: 5px solid var(--gold-light);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; white-space: nowrap; }
+  .rise.shurooq { color: var(--teal-night); background: #f9b356; background: linear-gradient(to bottom, #ffd58a, #f7a044); }
+  .rise.ishraq { color: var(--cream); background: var(--teal-deep); }
+  .rise .ar { font-family: var(--arabic); font-size: 96px; line-height: 1.3; }
+  .rise .big { font-family: var(--caps); font-weight: 700; font-size: 134px; letter-spacing: 4px; line-height: 1.15; }
+  .rise.ishraq .big { font-size: 164px; }
+  .rise .wait { font-size: 84px; font-weight: 700; line-height: 1.3; font-variant-numeric: lining-nums tabular-nums; }
+  .rise .times { font-size: 52px; font-weight: 600; line-height: 1.4; }
+  .rise .upnext { margin-top: 26px; font-size: 46px; }
+  .rise.ishraq .ar, .rise.ishraq .times { color: var(--gold-light); }
+  .rise.shurooq .upnext b { color: inherit; }
+
   .status {
     position: absolute; left: 90px; right: 90px; bottom: 16px; text-align: center;
     font-family: var(--caps); font-size: 20px; letter-spacing: 3px; color: var(--gold);
@@ -105,6 +153,16 @@
   .sip .line { width: 520px; height: 3px; background: var(--gold); opacity: .7; margin: 50px 0 40px; }
   .sip .nm { font-family: var(--caps); font-weight: 600; font-size: 58px; letter-spacing: 5px; color: var(--gold-light); }
   .sip .note { margin-top: 36px; font-size: 46px; font-style: italic; opacity: .8; }
+
+  /* The khutbah screen is dim and still on purpose: no seconds, no countdown, no moving sky. */
+  #stage.quiet { background: #04100f; color: #b9b39f; }
+  .quiet .sip .ar { color: #a8935f; }
+  .quiet .sip .big { font-size: 118px; }
+  .quiet .sip .line { opacity: .35; }
+  .quiet .sip .nm { font-size: 64px; color: #b9b39f; }
+  .quiet-clock { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 44px; font-weight: 600; color: #8a8676; }
+  body.dim { background: #04100f; }
+  body.dark { background: var(--teal-night); }
 
   .dk-head { position: absolute; left: 90px; right: 90px; top: 34px; height: 130px; display: flex; align-items: center; gap: 30px; }
   .dk-head img { height: 130px; }
@@ -139,11 +197,12 @@
 </style>
 </head>
 <body>
+<div id="scene"></div>
 <div id="stage"></div>
 
 <script>
 (function () {
-  var PAGE_VERSION = '2026-12-21c';     // Shown with ?info=1 so you can confirm the TV has the latest page.
+  var PAGE_VERSION = '2026-12-24e';     // Shown with ?info=1 so you can confirm the TV has the latest page.
   var TZ = 'America/Chicago';          // The masjid's time zone. Times follow this, not the device clock's zone.
   var CONFIG_URL = 'config.json';
   var STORE = 'wbPrayerWeek';
@@ -157,6 +216,14 @@
   var COUNTDOWN_MS = 60 * 1000;
   var SALAH_MINUTES = { fajr: 10, dhuhr: 8, asr: 8, maghrib: 8, isha: 10 };
   var ADHKAR_MINUTES = 8;
+
+  // From sunrise a large banner says "Shurooq in Progress", then "Ishraq time now", then the prayer times return.
+  var SHUROOQ_MINUTES = 15, ISHRAQ_MINUTES = 15;
+
+  // From the start of each khutbah the screen goes dim and asks for silence, long enough to cover the khutbah and its salah.
+  var KHUTBAH_MINUTES = 40;
+  var HIJRI_MONTHS = ['Muharram', 'Safar', 'Rabi\u2019 al-Awwal', 'Rabi\u2019 al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah',
+                      'Rajab', 'Sha\u2019ban', 'Ramadan', 'Shawwal', 'Dhul Qa\u2019dah', 'Dhul Hijjah'];
 
   // Adhkar after the obligatory salah. Each page is shown for an equal share of the adhkar time.
   // "only" limits a page or item to some prayers. Arabic text should be reviewed by the imam before any edit.
@@ -202,7 +269,7 @@
     ] }
   ];
 
-  var stage = document.getElementById('stage');
+  var stage = document.getElementById('stage'), scene = document.getElementById('scene');
   var cfg = null, cfgText = null, week = null, fetchedAt = 0, failed = false, refreshTimer = null, drawnKey = null;
   try {
     var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
@@ -223,7 +290,8 @@
     var s = Math.min(w / 1920, h / 1080) * (1 - (2 * marginPercent()) / 100);
     var t = 'translate(-50%, -50%) scale(' + s.toFixed(5) + ')';
     if (t === lastFit) return;
-    lastFit = t; stage.style.webkitTransform = t; stage.style.transform = t;
+    lastFit = t;
+    [stage, scene].forEach(function (el) { el.style.webkitTransform = t; el.style.transform = t; });
   }
   window.addEventListener('resize', fit);
   window.addEventListener('load', fit);
@@ -231,14 +299,36 @@
   fit();
 
   /* ---------- Dates and times in the masjid's time zone ---------- */
+  // ?preview=jumuah shows the coming Friday: the morning for 20 seconds, then the last 10 seconds before the khutbah
+  // and the khutbah screen.
+  var FRIDAY_PREVIEW = /[?&]preview=jumuah/.test(location.search), clockShift = 0, fridayStart = 0, fridayDay = null;
+  function clockNow() { return Date.now() + clockShift; }
+  function shiftToFriday() {
+    if (!fridayDay) {
+      var today = todayStr();
+      for (var i = 0; i < 7 && !fridayDay; i++) {
+        var d = dayFor(addDay(today, i));
+        if (d && d.jumuah && d.jumuah.length) fridayDay = d;
+      }
+      if (!fridayDay) return;
+      fridayStart = Date.now();
+    }
+    clockShift = (Date.now() - fridayStart < 20000 ? +new Date(fridayDay.sunrise) + 2 * 3600000 : +new Date(fridayDay.jumuah[0].time) - 30000) - fridayStart;
+  }
   function todayStr() {
-    return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(clockNow()));
   }
   function dayNum(str) { var p = str.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000; }
   function addDay(str, n) { return new Date((dayNum(str) + n) * 86400000).toISOString().slice(0, 10); }
   function longDate(str) {
     var p = str.split('-').map(Number);
     return new Date(Date.UTC(p[0], p[1] - 1, p[2])).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  // The portal writes the Hijri date in Arabic ("١٥ رجب ١٤٤٨ هـ") and also sends the day and month as numbers.
+  function hijriText(day) {
+    var western = String(day.hijri || '').replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; });
+    var year = /\d{4}/.exec(western), month = HIJRI_MONTHS[day.hijriMonth - 1];
+    return year && month && day.hijriDay ? day.hijriDay + ' ' + month + ' ' + year[0] + ' AH' : String(day.hijri || '');
   }
   var timeFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true });
   function timeParts(iso) {
@@ -292,7 +382,7 @@
   function dayRows(day) {
     return day.prayers.filter(function (p) { return PRAYERS[p.prayer]; }).map(function (p) {
       var jum = p.prayer === 'dhuhr' && day.jumuah && day.jumuah.length;
-      return { key: p.prayer, jumuah: !!jum, name: jum ? ['Jumu\u2019ah', 'الجمعة'] : PRAYERS[p.prayer],
+      return { key: p.prayer, jumuah: !!jum, sessions: day.jumuah, name: jum ? ['Jumu\u2019ah', 'الجمعة'] : PRAYERS[p.prayer],
                iqamah: +new Date(jum ? day.jumuah[0].time : p.iqamah), src: p };
     });
   }
@@ -326,7 +416,7 @@
     return m && PRAYERS[m[1]] ? { key: m[1], name: PRAYERS[m[1]], iqamah: Date.now() + COUNTDOWN_MS } : null;
   })();
   // What the screen should show now: null for the normal prayer times, or the countdown / salah / adhkar step.
-  // Jumu'ah is left out: its time is the khutbah, and how long the khutbah runs varies.
+  // Jumu'ah has its own step: the quiet khutbah screen, once for each session.
   function phaseAt(now) {
     var rows = [];
     if (previewRow) rows = [previewRow];
@@ -336,7 +426,13 @@
     }
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
-      if (r.jumuah) continue;
+      if (r.jumuah) {
+        for (var j = 0; j < r.sessions.length; j++) {
+          var start = +new Date(r.sessions[j].time), quietEnd = start + minutesOr('khutbahMinutes', KHUTBAH_MINUTES);
+          if (now >= start && now < quietEnd) return { mode: 'khutbah', row: { key: r.key, name: r.name, iqamah: start }, end: quietEnd };
+        }
+        continue;
+      }
       var iq = r.iqamah, salahEnd = iq + salahMs(r.key), end = salahEnd + adhkarMs();
       if (now >= iq - COUNTDOWN_MS && now < iq) return { mode: 'countdown', row: r, end: iq };
       if (now >= iq && now < salahEnd) return { mode: 'salah', row: r, end: salahEnd };
@@ -346,6 +442,31 @@
       }
     }
     return null;
+  }
+
+  /* ---------- Sunrise: Shurooq, then Ishraq ---------- */
+  function minutesOr(name, fallback) { var m = cfg && cfg[name] != null ? Number(cfg[name]) : NaN; return (m >= 0 ? m : fallback) * 60000; }
+  // ?preview=sunrise plays the sunrise, sky and banner together, about 36 times faster than real life, over and over.
+  var RISE_PREVIEW = /[?&]preview=sunrise/.test(location.search), pageStart = Date.now();
+  function riseClock(now, rise) {
+    if (!RISE_PREVIEW) return now;
+    var run = 6 * 60000 + minutesOr('shurooqMinutes', SHUROOQ_MINUTES) + minutesOr('ishraqMinutes', ISHRAQ_MINUTES);
+    return rise - 3 * 60000 + ((now - pageStart) * 36) % run;
+  }
+  // null, or which banner to show, when it ends, and the times on it.
+  function risePhase(now) {
+    var day = dayFor(todayStr()), rise = day ? +new Date(day.sunrise) : NaN, t = riseClock(now, rise);
+    var ishraq = rise + minutesOr('shurooqMinutes', SHUROOQ_MINUTES), end = ishraq + minutesOr('ishraqMinutes', ISHRAQ_MINUTES);
+    if (t >= rise && t < ishraq) return { mode: 'shurooq', left: ishraq - t, rise: rise, ishraq: ishraq };
+    if (t >= ishraq && t < end) return { mode: 'ishraq', left: end - t, rise: rise, ishraq: ishraq };
+    return null;
+  }
+  function riseHtml(rp) {
+    var sh = rp.mode === 'shurooq';
+    return '<div class="rise ' + rp.mode + '"><div class="ar" lang="ar" dir="rtl">' + (sh ? 'الشروق' : 'الإشراق') + '</div>' +
+      '<div class="big">' + (sh ? 'Shurooq in Progress' : 'Ishraq time now') + '</div>' + (sh ? '<div class="wait"></div>' : '') +
+      '<div class="times">Sunrise ' + timeText(rp.rise) + ' &nbsp;·&nbsp; Ishraq ' + (sh ? 'from ' : 'began ') + timeText(rp.ishraq) + '</div>' +
+      '<div class="upnext"></div></div>';
   }
 
   function clockHtml(now) {
@@ -381,12 +502,15 @@
 
   function drawPhase(ph) {
     var r = ph.row;
-    stage.className = ph.mode === 'salah' ? 'dark' : '';
+    stage.className = ph.mode === 'salah' ? 'dark' : ph.mode === 'khutbah' ? 'quiet' : '';
     if (ph.mode === 'countdown') {
       stage.innerHTML = '<img class="corner-logo" src="logo.png" alt="Woodbridge Masjid"><div class="corner-clock"></div>' +
         '<div class="cd"><div class="nm">' + r.name[0] + '</div><div class="nm-ar" lang="ar" dir="rtl">' + r.name[1] + '</div>' +
         '<div class="lbl">Iqamah in</div><div class="num"></div>' +
         '<div class="note">Please straighten the rows and silence your phones</div></div>';
+    } else if (ph.mode === 'khutbah') {
+      stage.innerHTML = '<div class="sip"><div class="ar" lang="ar" dir="rtl">خطبة الجمعة</div><div class="big">Khutbah in Progress</div>' +
+        '<div class="line"></div><div class="nm">Please keep silence</div></div><div class="quiet-clock"></div>';
     } else if (ph.mode === 'salah') {
       stage.innerHTML = '<div class="sip"><div class="ar" lang="ar" dir="rtl">الصلاة قائمة</div><div class="big">Salah in Progress</div>' +
         '<div class="line"></div><div class="nm">' + r.name[0] + ' &nbsp;·&nbsp; <span lang="ar" dir="rtl" style="font-family:var(--arabic)">' + r.name[1] + '</span></div>' +
@@ -415,9 +539,145 @@
   // Redraw once the web fonts arrive, so the adhkar are sized with the real fonts.
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { drawnKey = null; });
 
+  /* ---------- The live sky ---------- */
+  // The sky follows the day's own times: first light at the Fajr adhan, sunrise, sunset (the Maghrib adhan),
+  // and full night at the Isha adhan. The sun rises over the Sunrise time, arcs over the date and sets over
+  // the Sunset time. At night the moon takes the same path, in the shape for that day of the Hijri month.
+  // ?sky=demo plays a whole day and night in one minute. Only the background moves; the times stay real.
+  var SKY_DEMO = /[?&]sky=demo/.test(location.search), DEMO_MS = 60000, demoStart = Date.now(), FAST = SKY_DEMO || RISE_PREVIEW;
+  var DAY_MS = 86400000, HORIZON = 300, skyDrawn = 0;
+  // Colours from the top of the sky down to the horizon, then the far hills, the ground, and how bright the stars are.
+  var SKIES = {
+    night:   ['#04101f', '#0a1d33', '#12304a', '#1c4258', '#0c3438', '#062423', 1],
+    dawn:    ['#10294a', '#2a4468', '#6a5a7c', '#c98a78', '#16474b', '#093130', .35],
+    sunrise: ['#2a4f7a', '#4d6485', '#99707c', '#ffbe72', '#256063', '#104642', 0],
+    morning: ['#7fb3d3', '#acd0de', '#dfe3d2', '#ffe3a6', '#3d827f', '#1a615b', 0],
+    day:     ['#6fb4dc', '#9ed0e8', '#c9e6ee', '#e9f4ec', '#458f88', '#1d6a63', 0],
+    golden:  ['#86b0c8', '#b9cdcc', '#f0d9ac', '#ffc777', '#4a827a', '#1c5f58', 0],
+    sunset:  ['#1f3c66', '#454b75', '#8f556f', '#ff9d57', '#2a5560', '#103f3f', 0],
+    dusk:    ['#0c1f3d', '#1d3357', '#4b4770', '#a8657a', '#143f47', '#082d2d', .45]
+  };
+  function rgb(hex) { return [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); }); }
+  function mix(a, b, f) {
+    if (typeof a === 'number') return a + (b - a) * f;
+    var x = rgb(a), y = rgb(b);
+    return '#' + x.map(function (v, i) { return ('0' + Math.round(v + (y[i] - v) * f).toString(16)).slice(-2); }).join('');
+  }
+  function skyAt(now, t) {
+    var len = t.set - t.rise, q = len * .22;
+    var keys = [[t.fajr, 'night'], [(t.fajr + t.rise) / 2, 'dawn'], [t.rise, 'sunrise'], [t.rise + len * .09, 'morning'], [t.rise + q, 'day'],
+                [t.set - q, 'day'], [t.set - len * .08, 'golden'], [t.set, 'sunset'], [(t.set + t.isha) / 2, 'dusk'], [t.isha, 'night']];
+    for (var i = 1; i < keys.length; i++) {
+      if (now >= keys[i - 1][0] && now < keys[i][0]) {
+        var a = SKIES[keys[i - 1][1]], b = SKIES[keys[i][1]], f = (now - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]);
+        return a.map(function (v, j) { return mix(v, b[j], f); });
+      }
+    }
+    return SKIES.night;
+  }
+  // A point on the arch over the date. f runs from 0 (rising) to 1 (set).
+  function arcPoint(f) {
+    var a = Math.PI * f, c = Math.cos(a), s = Math.sin(a), k = Math.pow(Math.pow(Math.abs(c), 3) + Math.pow(Math.abs(s), 3), -1 / 3);
+    return [960 - 378 * c * k, HORIZON + 22 - 268 * s * k];
+  }
+  function moonHtml(hijriDay) {
+    var p = Math.min(.95, Math.max(.05, hijriDay / 29.53)), wane = p > .5, w = wane ? 1 - p : p;
+    var lit = 'M0,-34 A34,34 0 0 1 0,34 A' + (34 * Math.abs(Math.cos(2 * Math.PI * w))).toFixed(2) + ',34 0 0 ' + (w < .25 ? 0 : 1) + ' 0,-34Z';
+    return '<svg width="80" height="80" viewBox="-46 -46 92 92"><circle r="34" fill="#1f2c40"/>' +
+      '<path d="' + lit + '" fill="#f6ecd0"' + (wane ? ' transform="scale(-1,1)"' : '') + '/></svg>';
+  }
+  function buildScene() {
+    var stars = '', seed = 7, arc = '';
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 420; i++) {
+      var x = rnd() * 4320 - 1200, y = rnd() * 1460 - 1200;
+      // None behind the header text: beside Arabic letters a star looks like a letter's dot.
+      if (y > 85 && x > 330 && x < 1860) continue;
+      stars += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (.8 + rnd() * rnd() * 2.2).toFixed(1) +
+        '" fill-opacity="' + (.35 + rnd() * .6).toFixed(2) + '"/>';
+    }
+    for (i = 0; i <= 60; i++) arc += (i ? 'L' : 'M') + arcPoint(i / 60).map(function (v) { return v.toFixed(1); }).join(',');
+    var box = ' viewBox="-1200 -1200 4320 3480"';
+    scene.innerHTML = '<div class="sky"></div><svg class="stars"' + box + ' fill="#fffdf7">' + stars + '</svg><div class="glow"></div>' +
+      '<svg class="land"' + box + '><path class="arc" d="' + arc + '" fill="none" stroke-width="2.5" stroke-dasharray="1 11" stroke-linecap="round"/></svg>' +
+      '<div class="orb moon"></div><div class="orb sunball"></div>' +
+      '<svg class="land"' + box + '><path class="far" d="M-1200,296 C-700,250 -300,318 60,284 S560,300 760,296 S1240,304 1420,286 S1860,262 2120,290 S2800,250 3120,296 V2280 H-1200Z"/>' +
+      '<path class="near" d="M-1200,318 C-500,292 0,312 480,303 S1300,297 1700,309 S2500,290 3120,314 V2280 H-1200Z"/></svg>';
+  }
+  function part(sel) { return scene.querySelector(sel); }
+  function lum(hex) {
+    var c = rgb(hex).map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+  }
+  function drawSky(real) {
+    var day = dayFor(todayStr()), at = {};
+    if (!day) return;
+    day.prayers.forEach(function (p) { at[p.prayer] = +new Date(p.adhan); });
+    var t = { fajr: at.fajr, rise: +new Date(day.sunrise), set: at.maghrib, isha: at.isha };
+    // A missing or out-of-order time would draw nonsense, so keep the plain background instead.
+    var ok = t.fajr < t.rise && t.rise < t.set && t.set < t.isha;
+    scene.className = ok ? 'on' : '';
+    stage.className = ok ? 'live' : '';
+    if (!ok) return;
+    if (!scene.firstChild) buildScene();
+    var now = SKY_DEMO ? t.fajr - 3600000 + ((real - demoStart) % DEMO_MS) / DEMO_MS * DAY_MS : riseClock(real, t.rise);
+    var c = skyAt(now, t);
+
+    part('.sky').style.background = 'linear-gradient(to bottom,' + c[0] + ' 1200px,' + c[1] + ' 1370px,' + c[2] + ' 1450px,' + c[3] + ' 1505px)';
+    part('.stars').style.opacity = c[6].toFixed(3);
+    part('.far').style.fill = c[4];
+    part('.near').style.fill = c[5];
+
+    var up = now >= t.rise && now < t.set, f = (now - t.rise) / (t.set - t.rise), sun = part('.sunball'), glow = part('.glow'), moon = part('.moon');
+    // Around sunrise and sunset the glow is on the horizon; it fades out through first light and dusk.
+    var low = up ? Math.max(0, 1 - Math.min(f, 1 - f) / .14) : now < t.rise ? Math.max(0, 1 - (t.rise - now) / (t.rise - t.fajr)) : Math.max(0, 1 - (now - t.set) / (t.isha - t.set));
+    var pt = arcPoint(up ? f : now < t.rise ? 0 : 1);
+    var glowC = up ? mix('#fff8d6', '#ffb060', low) : '#ffb060', glowA = up ? .55 - .1 * low : .45 * low, glowR = .45;
+    glow.style.left = pt[0] + 'px'; glow.style.top = pt[1] + 'px';
+    glow.style.background = 'radial-gradient(closest-side,rgba(' + rgb(glowC).join(',') + ',' + glowA.toFixed(3) + '),rgba(' + rgb(glowC).join(',') + ',0) ' + glowR * 100 + '%)';
+    sun.style.display = up ? 'block' : 'none';
+    sun.style.left = pt[0] + 'px'; sun.style.top = pt[1] + 'px';
+    var disc = mix('#ffdf70', '#ff9a3c', low);
+    sun.style.background = disc;
+    sun.style.boxShadow = '0 0 0 9px rgba(255,236,170,.35), 0 0 60px 18px rgba(255,226,140,.6)';
+
+    moon.style.display = up ? 'none' : 'block';
+    if (!up) {
+      var from = now < t.rise ? t.set - DAY_MS : t.set, to = now < t.rise ? t.rise : t.rise + DAY_MS, m = arcPoint((now - from) / (to - from));
+      moon.style.left = m[0] + 'px'; moon.style.top = m[1] + 'px';
+      // The Islamic day starts at sunset, so the evening's moon belongs to the next Hijri day.
+      var hd = (Number(day.hijriDay) || 14) + (now >= t.set ? 1 : 0);
+      if (moon.getAttribute('data-day') !== String(hd)) { moon.innerHTML = moonHtml(hd); moon.setAttribute('data-day', hd); }
+    }
+
+    // Header text turns light or dark, whichever stands out more against the sky behind it.
+    // Checked at the masjid name, the date and the clock, with the sun's glow counted in.
+    var spots = [];
+    [480, 700, 960, 1220, 1400, 1700].forEach(function (x) {
+      [140, 230].forEach(function (y) {
+        var dx = (x - pt[0]) / 1200, dy = (y - pt[1]) / 550, a = glowA * Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / glowR);
+        spots.push(lum(mix(y < 170 ? c[1] : mix(c[1], c[2], .75), glowC, a)));
+      });
+    });
+    function worst(hex) {
+      var l = lum(hex);
+      return Math.min.apply(null, spots.map(function (v) { return (Math.max(l, v) + .05) / (Math.min(l, v) + .05); }));
+    }
+    var dark = worst('#062b29') > worst('#fffdf7'), ink = dark ? '#062b29' : '#fffdf7', accent = dark ? '#5e3607' : '#f3dca8';
+    stage.style.setProperty('--ink', ink);
+    stage.style.setProperty('--accent', worst(accent) < 3.5 ? ink : accent);
+    stage.style.setProperty('--halo', dark ? '0 0 18px rgba(255,253,247,.55)' : '0 0 16px rgba(4,16,31,.6), 0 1px 3px rgba(4,16,31,.45)');
+    part('.arc').style.stroke = dark ? 'rgba(6,43,41,.35)' : 'rgba(255,253,247,.4)';
+    if (FAST) stage.querySelector('.status').textContent = (SKY_DEMO ? 'Sky' : 'Sunrise') + ' preview: ' + timeText(now);
+  }
+
   function logoHtml() { return '<img src="logo.png" alt="Woodbridge Masjid">'; }
 
-  function draw() {
+  function sunHtml(name, ar, iso) {
+    return '<div><span class="nm">' + name + '</span><span class="nm-ar" lang="ar" dir="rtl">' + ar + '</span><span class="t">' + timeHtml(iso) + '</span></div>';
+  }
+
+  function draw(rp) {
     stage.className = '';
     var today = todayStr(), day = dayFor(today);
     if (!day) {
@@ -425,15 +685,11 @@
       stage.innerHTML = '<div class="message">' + logoHtml() + '<div>Loading today\u2019s prayer times\u2026</div></div>';
       return;
     }
-    var nx = nextPrayer(Date.now()), nextKey = nx && nx.today ? nx.row.key : null, tomorrow = dayFor(addDay(today, 1)), tmr = {};
+    var nx = nextPrayer(clockNow()), nextKey = nx && nx.today ? nx.row.key : null, tomorrow = dayFor(addDay(today, 1)), tmr = {};
     if (tomorrow) dayRows(tomorrow).forEach(function (r) { tmr[r.key] = r; });
 
     var cols = '';
-    dayRows(day).forEach(function (r, i) {
-      if (i === 1) {
-        cols += '<div class="col sun"><div class="nm">Sunrise</div><div class="nm-ar" lang="ar" dir="rtl">الشروق</div>' +
-          '<div class="lbl">&nbsp;</div><div class="t">' + timeHtml(day.sunrise) + '</div><div class="chg"></div></div>';
-      }
+    dayRows(day).forEach(function (r) {
       var t = tmr[r.key], change = '';
       // Tell people a day ahead when an iqamah time changes. Jumu'ah follows its own sessions, so skip it.
       if (t && !r.jumuah && !t.jumuah && timeText(t.src.iqamah) !== timeText(r.src.iqamah)) change = 'Tomorrow ' + timeText(t.src.iqamah);
@@ -443,6 +699,10 @@
         '<div class="lbl">' + (r.jumuah ? 'Khutbah' : 'Iqamah') + '</div><div class="t iq">' + timeHtml(r.jumuah ? day.jumuah[0].time : r.src.iqamah) + '</div>' +
         '<div class="chg">' + esc(change) + '</div></div>';
     });
+
+    // The portal sends no sunset time. Maghrib's adhan is at sunset, so that time is used.
+    var maghrib = day.prayers.filter(function (p) { return p.prayer === 'maghrib'; })[0];
+    var sun = sunHtml('Sunrise', 'الشروق', day.sunrise) + (maghrib ? sunHtml('Sunset', 'الغروب', maghrib.adhan) : '');
 
     // Right side of the footer: Ramadan times, or this week's Jumu'ah sessions.
     var extra = '';
@@ -463,27 +723,38 @@
     stage.innerHTML =
       '<div class="head">' +
         '<div class="brand">' + logoHtml() + '<div class="ar" lang="ar" dir="rtl">مسجد وودبريدج</div></div>' +
-        '<div class="date"><div class="greg">' + longDate(today) + '</div><div class="hijri" lang="ar" dir="rtl">' + esc(day.hijri) + '</div></div>' +
+        '<div class="date"><div class="greg">' + longDate(today) + '</div><div class="hijri">' + esc(hijriText(day)) + '</div></div>' +
         '<div class="clock"></div>' +
-      '</div><div class="rule"></div>' +
+      '</div>' + (rp ? riseHtml(rp) :
+      '<div class="sun">' + sun + '</div>' +
       '<div class="grid">' + cols + '</div>' +
-      '<div class="foot"><div class="upnext"></div><div class="extra">' + extra + '</div></div>' +
+      '<div class="foot"><div class="upnext"></div><div class="extra">' + extra + '</div></div>') +
       '<div class="status"></div>';
   }
 
   // Redraw when the day, the next prayer, or the times change; otherwise just tick the clock and countdown.
-  function key(now, ph) {
+  function key(now, ph, rp) {
     if (ph) return 'phase|' + ph.mode + '|' + ph.row.key + '|' + ph.row.iqamah + '|' + (ph.page || 0);
     var nx = nextPrayer(now);
-    return todayStr() + '|' + (nx ? nx.row.key + nx.today : '') + '|' + fetchedAt + '|' + !!dayFor(todayStr());
+    return todayStr() + '|' + (nx ? nx.row.key + nx.today : '') + '|' + fetchedAt + '|' + !!dayFor(todayStr()) + '|' + (rp ? rp.mode : '');
   }
   function tick() {
     if (!cfg) return;
-    var now = Date.now(), ph = phaseAt(now), k = key(now, ph);
-    if (k !== drawnKey) { if (ph) drawPhase(ph); else draw(); drawnKey = k; }
+    if (FRIDAY_PREVIEW) shiftToFriday();
+    var now = clockNow(), ph = phaseAt(now), rp = risePhase(now);
+    // At sunrise the banner replaces the Fajr adhkar if they are still showing, but never the salah itself.
+    if (ph && rp && !previewRow && ph.mode === 'adhkar') ph = null;
+    if (ph) rp = null;
+    var k = key(now, ph, rp);
+    if (k !== drawnKey) { scene.className = ''; if (ph) drawPhase(ph); else draw(rp); drawnKey = k; skyDrawn = 0;
+      // The edge around the stage follows the dark screens, so no bright frame is left.
+      document.body.className = ph && ph.mode === 'khutbah' ? 'dim' : ph && ph.mode === 'salah' ? 'dark' : '';
+    }
     var clock = stage.querySelector('.clock, .corner-clock');
     if (clock) clock.innerHTML = clockHtml(now);
     if (ph) {
+      var qc = stage.querySelector('.quiet-clock');
+      if (qc && qc.textContent !== timeText(now)) qc.textContent = timeText(now);
       var num = stage.querySelector('.cd .num'), back = stage.querySelector('.dk-back');
       if (num) {
         var secs = Math.max(1, Math.ceil((ph.end - now) / 1000));
@@ -499,11 +770,16 @@
     if (!up) return;
     var nx = nextPrayer(now);
     up.innerHTML = nx ? (nx.row.jumuah ? 'Khutbah' : nx.row.name[0] + ' iqamah') + ' in <b>' + span(nx.row.iqamah - now) + '</b>' : '';
+    var wait = stage.querySelector('.rise .wait');
+    if (wait && rp) wait.textContent = 'Ishraq begins in ' + span(Math.ceil(rp.left / 1000) * 1000);
     var msg = '';
-    if (failed && now - fetchedAt > 60 * 60000) msg = 'Showing saved times, the portal could not be reached';
-    stage.querySelector('.status').textContent = msg;
+    if (FRIDAY_PREVIEW) msg = clockShift ? 'Preview of Friday' : 'The portal has no Jumu\u2019ah times this week';
+    if (failed && Date.now() - fetchedAt > 60 * 60000) msg = 'Showing saved times, the portal could not be reached';
+    if (!FAST || msg) stage.querySelector('.status').textContent = msg;
+    // The sun moves about two pixels a minute, so every 15 seconds is plenty and is easy on the TV.
+    if (now < skyDrawn || now - skyDrawn > (FAST ? 0 : 15000)) { drawSky(now); skyDrawn = now; }
   }
-  setInterval(tick, 500);
+  setInterval(tick, FAST ? 100 : 500);
 
   /* ---------- Load / reload config.json ---------- */
   function loadConfig(first) {
