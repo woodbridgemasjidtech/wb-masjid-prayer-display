@@ -3,5 +3,8 @@
   "refreshMinutes": 5,
   "screenMargin": 4,
   "salahMinutes": { "fajr": 10, "dhuhr": 8, "asr": 8, "maghrib": 8, "isha": 10 },
-  "adhkarMinutes": 8
+  "adhkarMinutes": 8,
+  "shurooqMinutes": 15,
+  "ishraqMinutes": 15,
+  "khutbahMinutes": 40
 }
