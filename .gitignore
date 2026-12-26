@@ -1,5 +1,6 @@
 # Local Netlify folder
 .netlify
 
-# Created by the build (see netlify.toml)
+# Created by the build (see netlify.toml and wrangler.jsonc)
+.wrangler
 public

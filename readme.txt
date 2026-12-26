@@ -27,6 +27,14 @@ PUT IT ONLINE (its own Netlify site)
   4. Open that link on the prayer times TV.
   The flyer TV site stays exactly as it is.
 
+OR PUT IT ONLINE ON CLOUDFLARE (Workers)
+  1. In Cloudflare: Workers & Pages > Create > Import a repository >
+     wb-masjid-prayer-display.
+  2. Leave the build command empty. The deploy command is
+     npx wrangler deploy  (the default). wrangler.jsonc in this
+     repository tells Cloudflare to publish the page files as they are.
+  3. Deploy, then open the workers.dev link on the prayer times TV.
+
 WHAT IT SHOWS
   - Today's adhan and iqamah for each prayer
   - Sunrise and sunset, on their own line above the prayers. The portal
