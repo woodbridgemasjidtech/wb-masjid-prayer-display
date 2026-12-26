@@ -1,0 +1,20 @@
+// Cloudflare Workers settings for the prayer times TV page.
+// This is a plain static page (index.html, config.json, logo.png, _headers):
+// there is nothing to compile. The build only copies the page files into a
+// "public" folder, and Cloudflare serves that folder as it is. Without this
+// file, Cloudflare guesses the project type (it guessed Hugo) and the deploy
+// fails.
+//
+// If you add a new file the page needs (for example another image), add it
+// to the cp list below, and to the one in netlify.toml.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wb-masjid-prayer-display",
+  "compatibility_date": "2026-12-17",
+  "build": {
+    "command": "rm -rf public && mkdir public && cp index.html config.json logo.png _headers public/"
+  },
+  "assets": {
+    "directory": "./public"
+  }
+}
